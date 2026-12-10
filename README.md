@@ -15,6 +15,7 @@ pip install -r requirements.txt
 | 1 | Basics: routes, params, Pydantic, status codes | `lesson_01_basics` | `fastapi dev lesson_01_basics/main.py` |
 | 2 | Project structure: routers, config, service layer, versioning | `lesson_02_structure` | `cd lesson_02_structure && fastapi dev app/main.py` |
 | 3 | Database: SQLAlchemy 2.0, sessions, Alembic migrations | `lesson_03_database` | `cd lesson_03_database && alembic upgrade head && fastapi dev app/main.py` |
+| 4 | Dependency injection: Annotated deps, pagination, sorting, guards | `lesson_04_dependencies` | `cd lesson_04_dependencies && alembic upgrade head && fastapi dev app/main.py` |
 
 Each lesson folder has its own tests (`pytest -v` inside the folder).
 Lesson notes: see `NOTES.md` inside each lesson folder.
