@@ -10,8 +10,10 @@ pip install -r requirements.txt
 ```
 
 ## Lessons
-| # | Topic | Run |
-|---|-------|-----|
-| 1 | Basics: routes, params, Pydantic, status codes | `fastapi dev lesson_01_basics/main.py` |
+| # | Topic | Folder | Run |
+|---|-------|--------|-----|
+| 1 | Basics: routes, params, Pydantic, status codes | `lesson_01_basics` | `fastapi dev lesson_01_basics/main.py` |
+| 2 | Project structure: routers, config, service layer, versioning | `lesson_02_structure` | `cd lesson_02_structure && fastapi dev app/main.py` |
 
-Tests: `cd lesson_01_basics && pytest -v`
+Each lesson folder has its own tests (`pytest -v` inside the folder).
+Lesson notes: see `NOTES.md` inside each lesson folder.
