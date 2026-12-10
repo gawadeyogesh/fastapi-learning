@@ -2,4 +2,6 @@ fastapi[standard]
 pydantic-settings
 sqlalchemy
 alembic
+pwdlib[argon2]
+pyjwt
 pytest
