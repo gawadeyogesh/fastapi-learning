@@ -1,0 +1,20 @@
+# Coverage settings:   pytest --cov            (report in the terminal)
+#                      pytest --cov --cov-report=html   (open htmlcov/index.html)
+[run]
+source = app
+# branch coverage: checks that BOTH sides of every `if` were tested,
+# not only that the line ran
+branch = true
+# Async SQLAlchemy runs DB calls through GREENLETS. Without this, coverage loses
+# track after every `await db...` and reports lines that DID run as "missing".
+concurrency = greenlet,thread
+
+[report]
+show_missing = true
+skip_covered = true
+# CI fails if coverage drops below this number
+fail_under = 90
+exclude_also =
+    if TYPE_CHECKING:
+    if __name__ == .__main__.:
+    raise NotImplementedError

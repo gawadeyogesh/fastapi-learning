@@ -3,6 +3,6 @@ pydantic-settings
 sqlalchemy
 alembic
 aiosqlite
+asyncpg
 pwdlib[argon2]
 pyjwt
-pytest

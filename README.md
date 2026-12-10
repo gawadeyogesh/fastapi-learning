@@ -6,7 +6,7 @@ Step-by-step lessons, from basics to a production-ready API.
 ```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # app + test tools
 ```
 
 ## Lessons
@@ -19,6 +19,11 @@ pip install -r requirements.txt
 | 5 | Auth: users, Argon2 password hashing, JWT, ownership, admin | `lesson_05_auth` | `cd lesson_05_auth && alembic upgrade head && fastapi dev app/main.py` |
 | 6 | Async: async SQLAlchemy, httpx, lifespan, background tasks | `lesson_06_async` | `cd lesson_06_async && alembic upgrade head && fastapi dev app/main.py` |
 | 7 | Errors & observability: error format, JSON logs, request IDs, middleware, CORS | `lesson_07_errors_logging` | `cd lesson_07_errors_logging && alembic upgrade head && fastapi dev app/main.py` |
+| 8 | Testing: pyramid, rollback-per-test, factories, PostgreSQL, Hypothesis, coverage, CI | `lesson_08_testing` | `cd lesson_08_testing && pytest --cov` |
 
 Each lesson folder has its own tests (`pytest -v` inside the folder).
 Lesson notes: see `NOTES.md` inside each lesson folder.
+
+![tests](https://github.com/gawadeyogesh/fastapi-learning/actions/workflows/tests.yml/badge.svg)
+
+CI (GitHub Actions) runs Lesson 8's test suite on SQLite and PostgreSQL on every push.

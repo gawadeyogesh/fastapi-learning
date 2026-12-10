@@ -1,0 +1,6 @@
+# Development + testing tools (CI installs this file)
+-r requirements.txt
+pytest
+pytest-cov
+time-machine
+hypothesis
