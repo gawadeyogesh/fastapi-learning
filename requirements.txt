@@ -2,6 +2,7 @@ fastapi[standard]
 pydantic-settings
 sqlalchemy
 alembic
+aiosqlite
 pwdlib[argon2]
 pyjwt
 pytest

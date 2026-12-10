@@ -17,6 +17,7 @@ pip install -r requirements.txt
 | 3 | Database: SQLAlchemy 2.0, sessions, Alembic migrations | `lesson_03_database` | `cd lesson_03_database && alembic upgrade head && fastapi dev app/main.py` |
 | 4 | Dependency injection: Annotated deps, pagination, sorting, guards | `lesson_04_dependencies` | `cd lesson_04_dependencies && alembic upgrade head && fastapi dev app/main.py` |
 | 5 | Auth: users, Argon2 password hashing, JWT, ownership, admin | `lesson_05_auth` | `cd lesson_05_auth && alembic upgrade head && fastapi dev app/main.py` |
+| 6 | Async: async SQLAlchemy, httpx, lifespan, background tasks | `lesson_06_async` | `cd lesson_06_async && alembic upgrade head && fastapi dev app/main.py` |
 
 Each lesson folder has its own tests (`pytest -v` inside the folder).
 Lesson notes: see `NOTES.md` inside each lesson folder.
