@@ -1,0 +1,20 @@
+# Files that must NEVER go into the image (secrets, local data, junk).
+# Also keeps the build fast: less to send to Docker.
+.env
+*.env
+!*.env.example
+*.db
+*.sqlite3
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.coverage*
+htmlcov/
+tests/
+scripts/
+.git/
+Dockerfile
+docker-compose*.yml
+NOTES.md

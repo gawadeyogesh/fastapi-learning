@@ -1,0 +1,25 @@
+# A throw-away PostgreSQL ONLY for tests.
+#
+#   docker compose -f docker-compose.test.yml up -d --wait     # start (waits until ready)
+#   $env:TEST_DATABASE_URL="postgresql+asyncpg://test:test@localhost:5433/test"
+#   pytest
+#   docker compose -f docker-compose.test.yml down             # stop + delete
+#
+# Port 5433 (not 5432) so it never clashes with a PostgreSQL you already run.
+services:
+  postgres-test:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+    ports:
+      - "5433:5432"
+    # Data lives in RAM -> very fast, and gone on stop (tests need no history)
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

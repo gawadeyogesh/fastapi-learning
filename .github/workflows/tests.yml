@@ -55,3 +55,46 @@ jobs:
         env:
           TEST_DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgresql+asyncpg://test:test@localhost:5433/test' || '' }}
         run: pytest --cov
+
+  # Lesson 9: build the production image and deploy the whole stack in CI,
+  # then run the smoke test against it - exactly what a real deploy does.
+  docker:
+    name: lesson 9 (docker deploy + smoke test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lesson_09_deployment
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Create deploy.env with random secrets (never committed)
+        run: |
+          DBPW=$(python -c "import secrets; print(secrets.token_urlsafe(24))")
+          JWT=$(python -c "import secrets; print(secrets.token_urlsafe(64))")
+          sed -e "s|CHANGE-ME-db-password|$DBPW|g" \
+              -e "s|^JWT_SECRET_KEY=.*|JWT_SECRET_KEY=$JWT|" deploy.env.example > deploy.env
+
+      - name: Build and start the stack
+        run: docker compose up -d --build --wait
+
+      - name: Smoke test
+        run: |
+          pip install httpx
+          python scripts/smoke_test.py http://localhost:8000
+
+      - name: Unsafe config must refuse to start
+        run: |
+          if docker run --rm items-api:latest; then echo "started with unsafe config!"; exit 1; fi
+
+      - name: Logs (on failure)
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop
+        if: always()
+        run: docker compose down -v

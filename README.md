@@ -20,10 +20,11 @@ pip install -r requirements-dev.txt   # app + test tools
 | 6 | Async: async SQLAlchemy, httpx, lifespan, background tasks | `lesson_06_async` | `cd lesson_06_async && alembic upgrade head && fastapi dev app/main.py` |
 | 7 | Errors & observability: error format, JSON logs, request IDs, middleware, CORS | `lesson_07_errors_logging` | `cd lesson_07_errors_logging && alembic upgrade head && fastapi dev app/main.py` |
 | 8 | Testing: pyramid, rollback-per-test, factories, PostgreSQL, Hypothesis, coverage, CI | `lesson_08_testing` | `cd lesson_08_testing && pytest --cov` |
+| 9 | Deployment: multi-stage Docker, compose (PostgreSQL + migrations + workers), secrets, smoke test | `lesson_09_deployment` | `cd lesson_09_deployment && docker compose up -d --build --wait` |
 
 Each lesson folder has its own tests (`pytest -v` inside the folder).
 Lesson notes: see `NOTES.md` inside each lesson folder.
 
 ![tests](https://github.com/gawadeyogesh/fastapi-learning/actions/workflows/tests.yml/badge.svg)
 
-CI (GitHub Actions) runs Lesson 8's test suite on SQLite and PostgreSQL on every push.
+CI (GitHub Actions) runs Lesson 8's test suite on SQLite and PostgreSQL, and builds + deploys Lesson 9 with Docker and runs a smoke test, on every push.
